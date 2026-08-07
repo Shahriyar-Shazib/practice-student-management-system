@@ -3,7 +3,7 @@ namespace Day02_StudentManagement.Services;
 using Day02_StudentManagement.Models;
 
 
-public class StudentServices
+public class StudentService
 {
     private List<Student> students = new();
     public void AddStudent()

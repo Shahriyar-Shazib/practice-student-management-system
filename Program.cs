@@ -15,7 +15,7 @@ void SayHello(string name)
 }
 
 // List<Student> students = new();
-StudentServices studentService = new StudentServices();
+StudentService studentService = new StudentService();
 void ShowMenu()
 {
     Console.WriteLine("1. Add Student");
