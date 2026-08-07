@@ -12,3 +12,4 @@
 /home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.pdb
 /home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.genruntimeconfig.cache
 /home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/ref/Day02-StudentManagement.dll
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.sourcelink.json

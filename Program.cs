@@ -34,6 +34,7 @@ void AddStudent()
     student.Age = int.Parse(Console.ReadLine() ?? "0");
     Console.Write("Enter student department: ");
     student.Department = Console.ReadLine() ?? "";
+    student.Id = students.Count > 0 ? students.Max(s => s.Id) + 1 : 1;
     students.Add(student);
 }
 
@@ -47,17 +48,56 @@ void ViewStudents()
 
 void SearchStudent()
 {
-
+    Console.Write("Enter student name to search: ");
+    string? searchTerm = Console.ReadLine();
+    var foundStudents = students.Where(s => s.Name.Contains(searchTerm ?? "")).ToList();
+    if (foundStudents.Any())
+    {
+        foreach (Student student in foundStudents)
+        {
+            Console.WriteLine($"Id: {student.Id}, Name: {student.Name}, Age: {student.Age}, Department: {student.Department}");
+        }
+    }
+    else
+    {
+        Console.WriteLine("Student not found.");
+    }
 }
 
 void UpdateStudent()
 {
-
+    Console.Write("Enter student Id to update: ");
+    int id = int.Parse(Console.ReadLine() ?? "0");
+    var student = students.FirstOrDefault(s => s.Id == id);
+    if (student != null)
+    {
+        Console.Write("Enter new name (leave blank to keep current): ");
+        string? newName = Console.ReadLine();
+        if (!string.IsNullOrWhiteSpace(newName))
+        {
+            student.Name = newName;
+        }
+    }
+    else
+    {
+        Console.WriteLine("Student not found.");
+    }
 }
 
 void DeleteStudent()
 {
-
+    Console.Write("Enter student Id to delete: ");
+    int id = int.Parse(Console.ReadLine() ?? "0");
+    var student = students.FirstOrDefault(s => s.Id == id);
+    if (student != null)
+    {
+        students.Remove(student);
+        Console.WriteLine("Student deleted.");
+    }
+    else
+    {
+        Console.WriteLine("Student not found.");
+    }
 }
 
 while (true)
@@ -76,6 +116,18 @@ while (true)
 
         case "2":
             ViewStudents();
+            break;
+
+        case "3":
+            SearchStudent();
+            break;
+
+        case "4":
+            UpdateStudent();
+            break;
+
+        case "5":
+            DeleteStudent();
             break;
 
         case "6":
