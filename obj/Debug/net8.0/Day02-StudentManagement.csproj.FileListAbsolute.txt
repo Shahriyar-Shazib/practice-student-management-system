@@ -1,0 +1,14 @@
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/bin/Debug/net8.0/Day02-StudentManagement
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/bin/Debug/net8.0/Day02-StudentManagement.deps.json
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/bin/Debug/net8.0/Day02-StudentManagement.runtimeconfig.json
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/bin/Debug/net8.0/Day02-StudentManagement.dll
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/bin/Debug/net8.0/Day02-StudentManagement.pdb
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.GeneratedMSBuildEditorConfig.editorconfig
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.AssemblyInfoInputs.cache
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.AssemblyInfo.cs
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.csproj.CoreCompileInputs.cache
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.dll
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/refint/Day02-StudentManagement.dll
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.pdb
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/Day02-StudentManagement.genruntimeconfig.cache
+/home/shazib/30DaysOfDotNet/Day02-StudentManagement/obj/Debug/net8.0/ref/Day02-StudentManagement.dll
