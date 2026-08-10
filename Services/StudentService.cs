@@ -1,11 +1,19 @@
 namespace Day02_StudentManagement.Services;
 
 using Day02_StudentManagement.Models;
+using System.Text.Json;
 
 
 public class StudentService
 {
-    private List<Student> students = new();
+    private readonly List<Student> students;
+
+    public StudentService()
+    {
+        string json = File.ReadAllText("Data/students.json");
+        students = JsonSerializer.Deserialize<List<Student>>(json) ?? [];
+    }
+
     public void AddStudent()
     {
         Student student = new Student();
@@ -25,6 +33,15 @@ public class StudentService
         student.Department = Console.ReadLine() ?? "";
         student.Id = students.Count > 0 ? students.Max(s => s.Id) + 1 : 1;
         students.Add(student);
+        string json = JsonSerializer.Serialize(
+            students,
+            new JsonSerializerOptions
+            {
+                WriteIndented = true
+            }
+        );
+        File.WriteAllText("Data/students.json", json);
+
     }
 
     public void ViewStudents()
@@ -33,7 +50,9 @@ public class StudentService
         {
             Console.WriteLine("No students found.");
             return;
-        }else{
+        }
+        else
+        {
             foreach (Student student in students)
             {
                 Console.WriteLine($"Id: {student.Id}, Name: {student.Name}, Age: {student.Age}, Department: {student.Department}");
@@ -82,7 +101,7 @@ public class StudentService
             string? newDepartment = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newDepartment))
             {
-                student.Department = newDepartment; 
+                student.Department = newDepartment;
             }
         }
         else

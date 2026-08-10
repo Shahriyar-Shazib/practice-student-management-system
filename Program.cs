@@ -2,6 +2,7 @@
 // Console.WriteLine("Hello, World!");
 // using Day02_StudentManagement.Models;
 using Day02_StudentManagement.Services;
+using System.Text.Json;
 
 void ShowWelcome()
 {
@@ -9,15 +10,12 @@ void ShowWelcome()
     Console.WriteLine("Student Management System");
 }
 ShowWelcome();
-void SayHello(string name)
-{
-    Console.WriteLine($"Hello {name}");
-}
+
 
 // List<Student> students = new();
 StudentService studentService = new StudentService();
 void ShowMenu()
-{
+{  
     Console.WriteLine("1. Add Student");
     Console.WriteLine("2. View Students");
     Console.WriteLine("3. Search Student");
