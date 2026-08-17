@@ -4,7 +4,6 @@ public class Student
 {
     public Student(string name, int age, string department)
     {
-        Id = Guid.NewGuid().GetHashCode();
         Name = name;
         Age = age;
         Department = department;

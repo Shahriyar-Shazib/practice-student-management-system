@@ -96,6 +96,15 @@ public class StudentService : IStudentServices
             {
                 student.Department = newDepartment;
             }
+            string json = JsonSerializer.Serialize(
+                students,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                }
+            );
+            File.WriteAllText("Data/students.json", json);
+            Console.WriteLine("Student updated.");
         }
         else
         {
@@ -111,6 +120,14 @@ public class StudentService : IStudentServices
         if (student != null)
         {
             students.Remove(student);
+            string json = JsonSerializer.Serialize(
+                students,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                }
+            );
+            File.WriteAllText("Data/students.json", json);
             Console.WriteLine("Student deleted.");
         }
         else
