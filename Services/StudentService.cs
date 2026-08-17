@@ -2,9 +2,9 @@ namespace Day02_StudentManagement.Services;
 
 using Day02_StudentManagement.Models;
 using System.Text.Json;
+using Day02_StudentManagement.Interfaces;
 
-
-public class StudentService
+public class StudentService : IStudentServices
 {
     private readonly List<Student> students;
 
@@ -16,22 +16,15 @@ public class StudentService
 
     public void AddStudent()
     {
-        Student student = new Student();
+        // Student student = new Student("", 0, "");
         Console.Write("Enter student name: ");
-        student.Name = Console.ReadLine() ?? "";
+        string? name = Console.ReadLine() ?? "";
         Console.Write("Enter student age: ");
-        // student.Age = int.Parse(Console.ReadLine() ?? "0");
-        if (int.TryParse(Console.ReadLine(), out int age))
-        {
-            student.Age = age;
-        }
-        else
-        {
-            Console.WriteLine("Invalid age.");
-        }
+        int ageInput = int.TryParse(Console.ReadLine() ?? "0", out int age) ? age : 0;
         Console.Write("Enter student department: ");
-        student.Department = Console.ReadLine() ?? "";
-        student.Id = students.Count > 0 ? students.Max(s => s.Id) + 1 : 1;
+        string? department = Console.ReadLine() ?? "";
+        Student student = new Student(name, ageInput, department);
+        // Console.WriteLine(student);
         students.Add(student);
         string json = JsonSerializer.Serialize(
             students,
