@@ -26,14 +26,15 @@ public class StudentService : IStudentServices
         Student student = new Student(name, ageInput, department);
         // Console.WriteLine(student);
         students.Add(student);
-        string json = JsonSerializer.Serialize(
-            students,
-            new JsonSerializerOptions
-            {
-                WriteIndented = true
-            }
-        );
-        File.WriteAllText("Data/students.json", json);
+        SaveStudents();
+        // string json = JsonSerializer.Serialize(
+        //     students,
+        //     new JsonSerializerOptions
+        //     {
+        //         WriteIndented = true
+        //     }
+        // );
+        // File.WriteAllText("Data/students.json", json);
 
     }
 
@@ -80,30 +81,37 @@ public class StudentService : IStudentServices
         {
             Console.Write("Enter new name (leave blank to keep current): ");
             string? newName = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(newName))
-            {
-                student.Name = newName;
-            }
+            // if (!string.IsNullOrWhiteSpace(newName))
+            // {
+            //     student.Name = newName;
+            // }
             Console.Write("Enter new age (leave blank to keep current): ");
             string? newAgeInput = Console.ReadLine();
-            if (int.TryParse(newAgeInput, out int newAge))
-            {
-                student.Age = newAge;
-            }
+            // if (int.TryParse(newAgeInput, out int newAge))
+            // {
+            //     student.Age = newAge;
+            // }
             Console.Write("Enter new department (leave blank to keep current): ");
             string? newDepartment = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(newDepartment))
-            {
-                student.Department = newDepartment;
-            }
-            string json = JsonSerializer.Serialize(
-                students,
-                new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                }
+            // if (!string.IsNullOrWhiteSpace(newDepartment))
+            // {
+            //     student.Department = newDepartment;
+            // }
+
+            student.UpdateDetails(
+                string.IsNullOrWhiteSpace(newName) ? student.Name : newName,
+                int.TryParse(newAgeInput, out int newAge) ? newAge : student.Age,
+                string.IsNullOrWhiteSpace(newDepartment) ? student.Department : newDepartment
             );
-            File.WriteAllText("Data/students.json", json);
+            SaveStudents();
+            // string json = JsonSerializer.Serialize(
+            //     students,
+            //     new JsonSerializerOptions
+            //     {
+            //         WriteIndented = true
+            //     }
+            // );
+            // File.WriteAllText("Data/students.json", json);
             Console.WriteLine("Student updated.");
         }
         else
@@ -120,19 +128,32 @@ public class StudentService : IStudentServices
         if (student != null)
         {
             students.Remove(student);
-            string json = JsonSerializer.Serialize(
-                students,
-                new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                }
-            );
-            File.WriteAllText("Data/students.json", json);
+
+            SaveStudents();
+            // string json = JsonSerializer.Serialize(
+            //     students,
+            //     new JsonSerializerOptions
+            //     {
+            //         WriteIndented = true
+            //     }
+            // );
+            // File.WriteAllText("Data/students.json", json);
             Console.WriteLine("Student deleted.");
         }
         else
         {
             Console.WriteLine("Student not found.");
         }
+    }
+    private void SaveStudents()
+    {
+        string json = JsonSerializer.Serialize(
+            students,
+            new JsonSerializerOptions
+            {
+                WriteIndented = true
+            }
+        );
+        File.WriteAllText("Data/students.json", json);
     }
 }

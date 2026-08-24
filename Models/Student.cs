@@ -10,9 +10,17 @@ public class Student
     }
     public int Id { get; set; } = Guid.NewGuid().GetHashCode();
 
-    public string Name { get; set; } = "";
+    public string Name { get; private set; } = "";
 
-    public int Age { get; set; }
+    public int Age { get; private set; }
 
-    public string Department { get; set; } = "";
+    public string Department { get; private set; } = "";
+
+    public void UpdateDetails(string name, int age, string department)
+    {
+        Name = name;
+        Age = age;
+        Department = department;
+    }
+    
 }

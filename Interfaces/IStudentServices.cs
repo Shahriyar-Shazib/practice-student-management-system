@@ -4,12 +4,12 @@ using Day02_StudentManagement.Models;
 
 public interface IStudentServices
 {
-    public void AddStudent();
+    void AddStudent();
 
-    public void ViewStudents();
+    void ViewStudents();
 
-    public void SearchStudent();
-    public void UpdateStudent();
-    public void DeleteStudent();
+    void SearchStudent();
+    void UpdateStudent();
+    void DeleteStudent();
     // public Student GetStudentById(int id);
 }   
